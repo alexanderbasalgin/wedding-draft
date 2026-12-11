@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Свадебный сайт: стили и анимации</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Marck+Script&family=Forum&family=Old+Standard+TT:wght@700&family=Caveat:wght@600&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Каталог: живые образцы анимаций и стилей для свадебного сайта. Нейтральная бумага, один розовый акцент. */
+:root{--bg:#f7f2ea;--ink:#1f1b19;--muted:#6b625c;--rose:#b4486b;--rose-soft:#f3dbe2;--sage:#7d9479;--card:#fffdf9;--line:#e6ddd1;
+  --disp:'Cormorant Garamond',Georgia,serif;--text:'Manrope',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text);overflow-x:clip;font-variant-numeric:lining-nums}
+.note{font-size:13.5px;color:var(--muted)}
+a{color:var(--rose)}
+header,.part{padding:44px max(4vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1{margin:0;font:600 clamp(38px,8vw,64px)/1.02 var(--disp);letter-spacing:-.01em}
+h2{margin:0 0 6px;font:600 clamp(30px,6vw,42px)/1.05 var(--disp)}
+header p,.part>.in>p{max-width:62ch;color:var(--muted);margin:10px 0 0}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px;margin-top:22px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.demo h3{margin:0;font:700 17px/1.25 var(--text);display:flex;gap:10px;align-items:baseline}
+.demo h3 b{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--rose);color:#fff;font-size:14px}
+.demo p{margin:0;color:var(--muted);font-size:14.5px}
+.stage{position:relative;height:340px;border-radius:16px;overflow:hidden;background:#efe6da;isolation:isolate}
+.replay{align-self:flex-start;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:#fff;font:600 14px var(--text);color:var(--ink);cursor:pointer}
+.replay:hover{border-color:var(--rose);color:var(--rose)}
+.hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;color:var(--muted);pointer-events:none}
+.names{font:500 36px/1.05 var(--disp);text-align:center}
+.names i{display:block;font-size:.6em;color:var(--rose)}
+.date{font:600 14px var(--text);letter-spacing:.04em;text-align:center;color:var(--muted)}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px}
+
+/* 1 конверт */
+.env{position:absolute;left:50%;top:56%;width:250px;height:165px;translate:-50% -50%;perspective:800px}
+.env .bk{position:absolute;inset:0;background:#c96f8b;border-radius:6px}
+.env .cd{position:absolute;left:12px;right:12px;top:10px;height:145px;background:#fffdf8;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform 1s .55s cubic-bezier(.3,1.25,.5,1)}
+.env .cd .names{font-size:26px}
+.env .fr{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#dc8aa3,#c2607e);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2}
+.env .fl{position:absolute;left:0;right:0;top:0;height:60%;background:#b9587a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease;z-index:3}
+.env .seal{position:absolute;left:50%;top:58%;width:52px;height:52px;translate:-50% -50%;border-radius:50%;border:0;z-index:4;cursor:pointer;background:radial-gradient(circle at 35% 30%,#d0454a,#8e1c22);box-shadow:0 3px 0 #6b1418;color:#f7d4c4;font:italic 600 18px var(--disp);transition:opacity .3s}
+.env.open .fl{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0;pointer-events:none}
+.s1:has(.env.open) .hint{opacity:0}
+.env.open .cd{transform:translateY(-62%);z-index:1}
+
+/* 2 шторки */
+.cur{position:absolute;top:0;bottom:0;width:51%;z-index:2;transition:transform 1.8s cubic-bezier(.7,0,.2,1);
+  background:repeating-linear-gradient(90deg,#7c1f36 0 14px,#93283f 14px 22px,#6d1a2f 22px 30px)}
+.cur.l{left:0;transform-origin:left}.cur.r{right:0}
+.cur::after{content:"";position:absolute;top:46%;width:14px;height:40px;border-radius:7px;background:#d9b46a}
+.cur.l::after{right:10px}.cur.r::after{left:10px}
+.s2.open .cur.l{transform:translateX(-100%) scaleX(.6)}.s2.open .cur.r{transform:translateX(100%) scaleX(.6)}
+.s2 .center{background:radial-gradient(circle at 50% 40%,#fff6e6,#f0dcc0)}
+
+/* 3 стереть */
+.s3 .center{background:#fff8f1}
+.s3 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none;cursor:pointer;transition:opacity .6s}
+.bigdate{font:400 54px/1 Forum,serif;color:var(--rose)}
+
+/* 4 переворот */
+.s4{perspective:1000px;background:#e9efe6}
+.flip{position:absolute;left:50%;top:50%;width:210px;height:280px;translate:-50% -50%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.4,1.4,.5,1);cursor:pointer}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 14px 30px #0002}
+.face.f{background:var(--sage);color:#fff}
+.face.f span{font:500 64px/1 var(--disp)}
+.face.b{background:#fffdf8;transform:rotateY(180deg);padding:16px;text-align:center}
+
+/* 5 книга */
+.s5{perspective:1200px;background:#2e2a27}
+.book{position:absolute;left:50%;top:50%;width:200px;height:270px;translate:-35% -50%}
+.book .pg{position:absolute;inset:0;background:#fffdf8;border-radius:2px 8px 8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}
+.book .cv{position:absolute;inset:0;border-radius:2px 8px 8px 2px;background:linear-gradient(135deg,#5b6e58,#3e4d3c);transform-origin:left;transition:transform 1.6s cubic-bezier(.6,0,.3,1);display:flex;align-items:center;justify-content:center;color:#e9dcb8;font:500 46px var(--disp);box-shadow:inset -6px 0 0 #0002}
+.s5.open .cv{color:transparent;background:linear-gradient(135deg,#4a5a47,#2f3b2e)}
+.s5.open .cv{transform:rotateY(-165deg);transition:transform 1.6s cubic-bezier(.6,0,.3,1),color .3s .3s,background .3s .5s}
+
+/* 6 лепестки */
+.s6{background:linear-gradient(#fbeef1,#f6e2e7)}
+.petal{position:absolute;top:-30px;width:14px;height:18px;border-radius:14px 0 14px 0;background:#e89bb1;opacity:.9;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(30px,190px) rotate(160deg)}100%{transform:translate(-10px,400px) rotate(340deg)}}
+
+/* 7 текст по словам */
+.s7 .center{background:#1f1b19;color:#f7f2ea}
+.words{font:500 34px/1.15 var(--disp);text-align:center;max-width:280px}
+.words span{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.words span i{display:inline-block;font-style:normal;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.s7.on .words span i{transform:none}
+
+/* 8 параллакс, 9 линия, 12 фото: зависят от прокрутки страницы */
+.s8 .ly{position:absolute;left:-10%;right:-10%;will-change:transform}
+.s9{background:#fffaf3}
+.s9 svg{position:absolute;inset:0;width:100%;height:100%}
+.s9 .dot{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.s9 .dot.on{transform:none}
+.s12{background:#1f1b19}
+.s12 .ph{position:absolute;inset:0;clip-path:circle(18% at 50% 50%);will-change:clip-path}
+.s12 .center{z-index:2;color:#fff;pointer-events:none;text-shadow:0 2px 12px #0006}
+
+/* 10 стопка карточек */
+.s10{overflow-y:auto;background:#ede6dc;padding:14px;scrollbar-width:none}
+.s10::-webkit-scrollbar{display:none}
+.stack{position:sticky;height:190px;border-radius:16px;padding:18px;margin-bottom:90px;color:#fff;box-shadow:0 -6px 18px #0002}
+.stack b{display:block;font:600 40px/1 var(--disp)}
+.stack:last-child{margin-bottom:0}
+
+/* 11 полароиды */
+.s11{background:#d8c9b3 repeating-linear-gradient(90deg,#0000 0 40px,#00000008 40px 41px)}
+.pol{position:absolute;width:118px;padding:8px 8px 26px;background:#fff;box-shadow:0 8px 18px #0003;opacity:0;transform:translateY(-260px) rotate(0)}
+.pol div{aspect-ratio:1}
+.pol span{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:600 16px var(--text);font-family:'Caveat',cursive;color:#444}
+.s11.on .pol{opacity:1;transition:transform .9s cubic-bezier(.3,1.3,.5,1),opacity .2s}
+
+/* 13 перекидной отсчёт */
+.s13{background:#26211e;color:#fff}
+.clock{position:absolute;left:50%;top:48%;translate:-50% -50%;display:flex;gap:8px}
+.unit{text-align:center}
+.unit .cells{display:flex;gap:3px;perspective:300px}
+.dg{width:30px;height:48px;border-radius:6px;background:#3a332f;display:grid;place-items:center;font:400 30px Forum,serif;position:relative;box-shadow:inset 0 -24px 0 #00000026}
+.dg::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#00000066}
+.dg.go{animation:flipd .45s ease-in-out}
+@keyframes flipd{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+.unit small{display:block;margin-top:6px;font-size:12px;opacity:.7}
+
+/* 14 сердечки */
+.s14{background:#fdf0f3;cursor:pointer;touch-action:manipulation}
+.ht{position:absolute;width:22px;height:22px;pointer-events:none;animation:up 1.5s ease-out forwards}
+@keyframes up{to{transform:translate(var(--dx),-150px) rotate(var(--r)) scale(.6);opacity:0}}
+
+/* 15 конфетти */
+.s15 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.s15 .center{background:#f6eee3}
+.btn{min-height:48px;padding:0 24px;border-radius:24px;border:0;background:var(--rose);color:#fff;font:700 16px var(--text);cursor:pointer}
+.thanks{opacity:0;transform:scale(.8);transition:.5s;font:600 26px var(--disp);color:var(--rose)}
+.s15.on .thanks{opacity:1;transform:none}
+
+/* 16 пластинка */
+.s16{background:#e8dccb}
+.vinyl{position:absolute;left:50%;top:48%;width:190px;height:190px;translate:-58% -50%;border-radius:50%;
+  background:radial-gradient(circle,#b4486b 0 22%,#1c1a19 23% 25%,#2b2826 26%,#1c1a19 27%,#2b2826 34%,#1c1a19 35%,#2b2826 44%,#1c1a19 45%,#2b2826 56%,#1c1a19 57%,#2b2826 70%,#111 71%);
+  box-shadow:0 12px 24px #0004;animation:spin 3.2s linear infinite;animation-play-state:paused}
+.vinyl::after{content:"А & Е";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:italic 600 15px var(--disp)}
+.arm{position:absolute;left:calc(50% + 70px);top:calc(48% - 100px);width:8px;height:120px;background:#bfb6a8;border-radius:4px;transform-origin:4px 6px;transform:rotate(-28deg);transition:transform .8s ease}
+.s16.on .vinyl{animation-play-state:running}.s16.on .arm{transform:rotate(-4deg)}
+.play{position:absolute;left:50%;bottom:18px;translate:-50% 0}
+@keyframes spin{to{rotate:360deg}}
+
+/* 17 печатная машинка */
+.s17 .center{background:#f3ece2;align-items:flex-start;justify-content:center;padding:26px}
+.tw{font:500 25px/1.3 var(--disp);white-space:pre-wrap;min-height:6em}
+.tw::after{content:"|";color:var(--rose);animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+
+/* 18 наклон */
+.s18{perspective:700px;background:#dfe7e3;touch-action:none}
+.tilt{position:absolute;left:50%;top:50%;width:220px;height:280px;translate:-50% -50%;border-radius:16px;transform-style:preserve-3d;transition:transform .15s;
+  background:linear-gradient(160deg,#8fb39a,#567a63);box-shadow:0 18px 34px #0003;animation:idle 5s ease-in-out infinite}
+.tilt.hold{animation:none}
+@keyframes idle{0%,100%{transform:rotateX(6deg) rotateY(-10deg)}50%{transform:rotateX(-4deg) rotateY(10deg)}}
+.tilt .in3d{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;transform:translateZ(40px)}
+.tilt .shine{position:absolute;inset:0;border-radius:16px;background:radial-gradient(circle at var(--x,30%) var(--y,20%),#ffffff55,#0000 55%)}
+
+/* стили */
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+.sty{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.sty .pv{height:210px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center}
+.sty .tx{padding:14px 16px 16px}
+.sty .tx b{display:block;font-size:16px}
+.sty .tx span{font-size:14px;color:var(--muted)}
+.dots{display:flex;gap:6px;margin-top:8px}.dots i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px #0001}
+
+.refs{columns:2 300px;column-gap:28px;margin-top:16px}
+.refs li{margin-bottom:8px;break-inside:avoid}
+footer{padding:30px max(4vw,16px) 50px;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){.petal,.vinyl,.tilt{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <h1>Свадебный сайт: что можно сделать</h1>
+    <p>Живые образцы анимаций и стилей. Всё работает прямо здесь: нажимайте, листайте, стирайте. Выберите номера, которые нравятся, и стиль, а я соберу из них сайт. Имена и дата для примера: Александр и Екатерина, 12.09.2027.</p>
+    <nav class="nav"><a href="#open">Открытие сайта</a><a href="#scroll">При прокрутке</a><a href="#details">Детали</a><a href="#styles">Стили</a><a href="#refs">Примеры в интернете</a></nav>
+  </div>
+</header>
+
+<section class="part" id="open"><div class="in">
+  <h2>Как сайт встречает гостя</h2>
+  <p>Первое, что видит гость по ссылке. Обычно выбирают одно.</p>
+  <div class="grid">
+    <article class="demo"><h3><b>1</b>Конверт с сургучной печатью</h3><p>Гость нажимает на печать, клапан открывается, выезжает приглашение.</p>
+      <div class="stage s1" data-d="env"><div class="env" id="env"><div class="bk"></div><div class="cd"><div class="names">Александр<i>&amp;</i>Екатерина</div><div class="date">12.09.2027</div></div><div class="fr"></div><div class="fl"></div><button class="seal" aria-label="Открыть конверт">А·Е</button></div><div class="hint">нажмите на печать</div></div>
+      <button class="replay" data-r="env">Закрыть снова</button></article>
+
+    <article class="demo"><h3><b>2</b>Театральные шторки</h3><p>Занавес плавно расходится и открывает имена.</p>
+      <div class="stage s2" data-d="cur"><div class="center"><div class="names">Александр<i>&amp;</i>Екатерина</div><div class="date">приглашают вас на свадьбу</div></div><div class="cur l"></div><div class="cur r"></div></div>
+      <button class="replay" data-r="cur">Повторить</button></article>
+
+    <article class="demo"><h3><b>3</b>Сотрите, чтобы узнать дату</h3><p>Как лотерейный билет: гость пальцем стирает золотой слой.</p>
+      <div class="stage s3" data-d="scr"><div class="center"><div class="date">сохраните дату</div><div class="bigdate">12.09.2027</div><div class="date">воскресенье</div></div><canvas></canvas></div>
+      <button class="replay" data-r="scr">Закрасить снова</button></article>
+
+    <article class="demo"><h3><b>4</b>Открытка-перевёртыш</h3><p>Карточка с монограммой переворачивается и показывает приглашение.</p>
+      <div class="stage s4" data-d="flip"><div class="flip" id="flip"><div class="face f"><span>А&amp;Е</span><small>нажмите</small></div><div class="face b"><div class="names" style="font-size:28px">Александр<i>&amp;</i>Екатерина</div><div class="date">12 сентября 2027</div></div></div></div>
+      <button class="replay" data-r="flip">Перевернуть</button></article>
+
+    <article class="demo"><h3><b>5</b>Книга открывается</h3><p>Обложка распахивается, внутри первая страница истории.</p>
+      <div class="stage s5" data-d="book"><div class="book"><div class="pg"><div class="date">глава первая</div><div class="names" style="font-size:28px">Александр<i>&amp;</i>Екатерина</div><div class="date">12.09.2027</div></div><div class="cv">А&amp;Е</div></div></div>
+      <button class="replay" data-r="book">Повторить</button></article>
+
+    <article class="demo"><h3><b>6</b>Падающие лепестки</h3><p>Лёгкий фон поверх первого экрана, не мешает читать.</p>
+      <div class="stage s6" data-d="pet"><div class="center"><div class="names">Александр<i>&amp;</i>Екатерина</div><div class="date">12.09.2027</div></div></div>
+      <button class="replay" data-r="pet">Повторить</button></article>
+  </div>
+</div></section>
+
+<section class="part" id="scroll"><div class="in">
+  <h2>Анимации при прокрутке</h2>
+  <p>Срабатывают, пока гость листает сайт вниз. Их можно сочетать.</p>
+  <div class="grid">
+    <article class="demo"><h3><b>7</b>Текст проявляется по словам</h3><p>Заголовки выезжают снизу слово за словом.</p>
+      <div class="stage s7" data-d="words"><div class="center"><div class="words" id="words">Мы будем счастливы разделить этот день с вами</div></div></div>
+      <button class="replay" data-r="words">Повторить</button></article>
+
+    <article class="demo"><h3><b>8</b>Параллакс: слои движутся с разной скоростью</h3><p>Листайте страницу: горы, солнце и имена смещаются по-разному, появляется глубина.</p>
+      <div class="stage s8" data-d="par" style="background:linear-gradient(#f9d7c3,#f3b9a8)">
+        <div class="ly" data-k="10" style="top:30px;height:90px;display:flex;justify-content:center"><div style="width:90px;height:90px;border-radius:50%;background:#fff1c9"></div></div>
+        <svg class="ly" data-k="40" style="bottom:-40px;height:200px" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 120 C 80 60, 140 90, 200 70 C 270 45, 330 90, 400 60 V200 H0 Z" fill="#c98c94"/></svg>
+        <svg class="ly" data-k="80" style="bottom:-70px;height:200px" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 110 C 100 70, 180 120, 260 90 C 320 70, 360 100, 400 90 V200 H0 Z" fill="#8f5f6d"/></svg>
+        <div class="ly" data-k="-30" style="top:120px;color:#fff"><div class="names" style="text-shadow:0 2px 10px #0003">Александр<i style="color:#fff">&amp;</i>Екатерина</div></div>
+      </div>
+      <span class="note">работает при прокрутке страницы</span></article>
+
+    <article class="demo"><h3><b>9</b>Линия рисуется по ходу прокрутки</h3><p>Нить ведёт гостя через программу дня и соединяет события.</p>
+      <div class="stage s9" data-d="line"><svg viewBox="0 0 320 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path id="ln" d="M60 10 C 130 60, -10 120, 60 170 C 130 220, -10 280, 60 330" fill="none" stroke="#b4486b" stroke-width="2.5" stroke-linecap="round"/>
+        <g fill="#b4486b"><circle class="dot" data-t=".2" cx="71" cy="62" r="7"/><circle class="dot" data-t=".5" cx="60" cy="170" r="7"/><circle class="dot" data-t=".83" cx="49" cy="278" r="7"/></g>
+        <g font-family="Cormorant Garamond,Georgia" font-size="28" fill="#1f1b19"><text x="120" y="66">15:00</text><text x="120" y="174">16:00</text><text x="120" y="282">18:00</text></g>
+        <g font-family="Manrope,Arial" font-size="14" fill="#6b625c"><text x="120" y="86">сбор гостей</text><text x="120" y="194">церемония</text><text x="120" y="302">ужин</text></g></svg></div>
+      <span class="note">работает при прокрутке страницы</span></article>
+
+    <article class="demo"><h3><b>10</b>Карточки ложатся стопкой</h3><p>Каждый пункт программы наезжает на предыдущий. Листайте внутри блока.</p>
+      <div class="stage s10" data-d="none">
+        <div class="stack" style="top:0;background:#b4486b"><b>15:00</b>Сбор гостей<br>Коктейли и музыка</div>
+        <div class="stack" style="top:12px;background:#7d9479"><b>16:00</b>Церемония<br>Самый трогательный момент</div>
+        <div class="stack" style="top:24px;background:#c58b5b"><b>17:30</b>Ужин<br>Тосты и первый танец</div>
+        <div class="stack" style="top:36px;background:#3f3a36"><b>22:00</b>Финал<br>Торт и огни</div>
+      </div>
+      <span class="note">прокрутите внутри блока</span></article>
+
+    <article class="demo"><h3><b>11</b>Фото падают на стол</h3><p>Полароиды с вашими фото разлетаются по экрану, как на столе.</p>
+      <div class="stage s11" data-d="pol"></div>
+      <button class="replay" data-r="pol">Повторить</button></article>
+
+    <article class="demo"><h3><b>12</b>Фото раскрывается из круга</h3><p>Маленький кружок растёт до полного кадра, пока гость листает.</p>
+      <div class="stage s12" data-d="ph"><svg class="ph" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="g12" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c7a8"/><stop offset="1" stop-color="#b8798a"/></linearGradient></defs>
+        <rect width="400" height="340" fill="url(#g12)"/><circle cx="270" cy="120" r="40" fill="#fff1d0"/>
+        <path d="M0 250 C 90 200, 160 230, 230 200 C 300 175, 350 210, 400 190 V340 H0 Z" fill="#7a5161"/>
+        <path d="M150 340 L170 250 C 172 238, 188 238, 190 250 L196 340 Z M200 340 L210 255 C 212 244, 226 244, 228 255 L240 340 Z" fill="#3b2a30"/></svg>
+        <div class="center"><div class="names">наша история</div></div></div>
+      <span class="note">работает при прокрутке страницы</span></article>
+  </div>
+</div></section>
+
+<section class="part" id="details"><div class="in">
+  <h2>Детали, которые запоминаются</h2>
+  <p>Небольшие штуки, которые делают сайт живым.</p>
+  <div class="grid">
+    <article class="demo"><h3><b>13</b>Перекидной отсчёт до свадьбы</h3><p>Цифры перелистываются, как на старых часах.</p>
+      <div class="stage s13" data-d="clock"><div class="clock" id="clock"></div><div class="hint" style="color:#ffffff99">до 12 сентября 2027, 16:00</div></div>
+      <span class="note">идёт само</span></article>
+
+    <article class="demo"><h3><b>14</b>Сердечки от нажатия</h3><p>Где гость касается экрана, вылетают сердечки.</p>
+      <div class="stage s14" data-d="hearts"><div class="center" style="pointer-events:none"><div class="names">Нажмите сюда</div></div></div>
+      <span class="note">нажимайте в любое место блока</span></article>
+
+    <article class="demo"><h3><b>15</b>Конфетти после анкеты</h3><p>Гость отправил ответ, и экран взрывается конфетти.</p>
+      <div class="stage s15" data-d="conf"><div class="center"><button class="btn" id="cbtn">Отправить ответ</button><div class="thanks">Ура, ждём вас!</div></div><canvas></canvas></div>
+      <button class="replay" data-r="conf">Ещё раз</button></article>
+
+    <article class="demo"><h3><b>16</b>Наша песня</h3><p>Пластинка крутится, пока играет музыка. Песню выберете вы.</p>
+      <div class="stage s16" data-d="none"><div class="vinyl"></div><div class="arm"></div><button class="btn play" id="vbtn">Включить</button></div>
+      <span class="note">здесь без звука, на сайте будет ваша песня</span></article>
+
+    <article class="demo"><h3><b>17</b>Печатная машинка</h3><p>Обращение к гостям печатается буква за буквой.</p>
+      <div class="stage s17" data-d="type"><div class="center"><div class="tw" id="tw"></div></div></div>
+      <button class="replay" data-r="type">Повторить</button></article>
+
+    <article class="demo"><h3><b>18</b>Открытка наклоняется за пальцем</h3><p>Объёмная карточка с бликом поворачивается за курсором или пальцем.</p>
+      <div class="stage s18" data-d="tilt"><div class="tilt" id="tilt"><div class="shine"></div><div class="in3d"><div class="names">Александр<i style="color:#fff">&amp;</i>Екатерина</div><div class="date" style="color:#fff">12.09.2027</div></div></div></div>
+      <span class="note">поводите пальцем по блоку</span></article>
+  </div>
+</div></section>
+
+<section class="part" id="styles"><div class="in">
+  <h2>Стили оформления</h2>
+  <p>Любую анимацию выше можно сделать в любом из этих стилей. Цвета и шрифты легко поменять.</p>
+  <div class="styles">
+    <div class="sty"><div class="pv" style="background:#fff;color:#111"><div style="font:500 40px/1 'Cormorant Garamond',serif">Александр<br>и Екатерина</div><div style="font:600 12px Manrope;color:#777">12 · 09 · 2027</div></div>
+      <div class="tx"><b>А. Чистый минимализм</b><span>белый, чёрный, крупная антиква, много воздуха, ч/б фото</span><div class="dots"><i style="background:#111"></i><i style="background:#8a8a8a"></i><i style="background:#e7e3dc"></i><i style="background:#fff"></i></div></div></div>
+    <div class="sty"><div class="pv" style="background:#e5ebdc;color:#3f5130"><div style="font:400 44px/1 'Marck Script',cursive">Александр<br>и Екатерина</div><div style="font:600 12px Manrope">12 · 09 · 2027</div></div>
+      <div class="tx"><b>Б. Ботаника и акварель</b><span>зелень, веточки, рукописный шрифт, мягкие тона</span><div class="dots"><i style="background:#3f5130"></i><i style="background:#8a9d6f"></i><i style="background:#e3d3b6"></i><i style="background:#c98f6b"></i></div></div></div>
+    <div class="sty"><div class="pv" style="background:#fbf3dc;color:#b3164b"><div style="font:600 44px/1 Caveat,cursive">Александр<br>и Екатерина</div><div style="font:600 12px Manrope;color:#2b2427">скотч, стикеры, нитка с сердечками</div></div>
+      <div class="tx"><b>В. Скрапбук (как в вашем видео)</b><span>крем и малина, рукописные подписи, фото-стикеры</span><div class="dots"><i style="background:#b3164b"></i><i style="background:#ee7aa5"></i><i style="background:#fbf3dc"></i><i style="background:#2b2427"></i></div></div></div>
+    <div class="sty"><div class="pv" style="background:#0e3a2f;color:#f3ecdc"><div style="font:400 42px/1 Forum,serif">Александр<br>&amp; Екатерина</div><div style="font:600 12px Manrope;color:#d8c08d">золотые линии, вечер</div></div>
+      <div class="tx"><b>Г. Вечерний ар-деко</b><span>глубокий зелёный и шампань, геометрия, торжественно</span><div class="dots"><i style="background:#0e3a2f"></i><i style="background:#d8c08d"></i><i style="background:#7a2434"></i><i style="background:#f3ecdc"></i></div></div></div>
+    <div class="sty"><div class="pv" style="background:#f2eee4;color:#1a1a1a"><div style="font:700 34px/1.05 'Old Standard TT',serif">Александр и Екатерина женятся!</div><div style="font:600 12px Manrope;color:#b3261e">Свадебный вестник · выпуск № 1</div></div>
+      <div class="tx"><b>Д. Свадебная газета</b><span>с юмором: заметки, колонки, купон-анкета</span><div class="dots"><i style="background:#1a1a1a"></i><i style="background:#f2eee4"></i><i style="background:#b3261e"></i></div></div></div>
+    <div class="sty"><div class="pv" style="background:linear-gradient(180deg,#2a1a24,#4a2236);color:#f6d9c9"><div style="font:500 44px/1 'Cormorant Garamond',serif;font-style:italic">Александр<br>&amp; Екатерина</div><div style="font:600 12px Manrope;color:#e0a37f">свечи, бархат, тёплый свет</div></div>
+      <div class="tx"><b>Е. Тёмная романтика</b><span>винный и бархатный, тёплое золото, кино-настроение</span><div class="dots"><i style="background:#2a1a24"></i><i style="background:#7a2e4a"></i><i style="background:#e0a37f"></i><i style="background:#f6d9c9"></i></div></div></div>
+    <div class="sty"><div class="pv" style="background:#c9e4f2;color:#10233f"><div style="font:600 30px/1.05 Unbounded,sans-serif">Александр<br>+ Екатерина</div><div style="font:600 12px Manrope;color:#e8553a">билеты, штампы, маршрут</div></div>
+      <div class="tx"><b>Ж. Путешествие</b><span>посадочный талон, штампы, карта маршрута, яркие цвета</span><div class="dots"><i style="background:#10233f"></i><i style="background:#e8553a"></i><i style="background:#f2c14e"></i><i style="background:#c9e4f2"></i></div></div></div>
+    <div class="sty"><div class="pv" style="background:#f6e9f0;color:#6b3f7a"><div style="font:500 42px/1 'Cormorant Garamond',serif">Александр<br>и Екатерина</div><div style="font:600 12px Manrope">пастель, облака, мягкие градиенты</div></div>
+      <div class="tx"><b>З. Пастельная мечта</b><span>лаванда, персик, нежные переливы, воздушно</span><div class="dots"><i style="background:#c9b3e6"></i><i style="background:#f6c6b0"></i><i style="background:#f6e9f0"></i><i style="background:#6b3f7a"></i></div></div></div>
+  </div>
+</div></section>
+
+<section class="part" id="refs"><div class="in">
+  <h2>Примеры в интернете</h2>
+  <p>Готовые шаблоны и сайты, на которые можно посмотреть вживую.</p>
+  <ul class="refs">
+    <li><a href="https://www.framer.com/marketplace/templates/together-vows/" target="_blank" rel="noopener">Together Vows</a> - открытие конверта, анкета</li>
+    <li><a href="https://www.framer.com/community/marketplace/templates/the-knot/" target="_blank" rel="noopener">The Knot</a> - объёмное открытие письма</li>
+    <li><a href="https://www.framer.com/marketplace/templates/vow-and-bloom/" target="_blank" rel="noopener">Vow and Bloom</a> - падающие лепестки, отсчёт</li>
+    <li><a href="https://www.framer.com/marketplace/templates/blossom-love/" target="_blank" rel="noopener">Blossom Love</a> - кинематографичное открытие конверта</li>
+    <li><a href="https://www.framer.com/community/marketplace/templates/j-a/" target="_blank" rel="noopener">J A</a> - открытка-перевёртыш на первом экране</li>
+    <li><a href="https://framer.com/templates/wisteria-invitation" target="_blank" rel="noopener">Wisteria Invitation</a> - видео-заставка «открыть письмо»</li>
+    <li><a href="https://www.awwwards.com/sites/susie-jay-a-journey-of-love" target="_blank" rel="noopener">Susie &amp; Jay</a> - кино-сайт истории пары в 3D</li>
+    <li><a href="https://www.awwwards.com/sites/just-married-booth" target="_blank" rel="noopener">Just Married Booth</a> - история, раскрывающаяся при прокрутке</li>
+    <li><a href="https://www.awwwards.com/sites/michelle-tonye-wedding-day" target="_blank" rel="noopener">Michelle &amp; Tonye</a> - свадебный сайт, отмечен Awwwards</li>
+  </ul>
+</div></section>
+
+<footer><div class="in">Это каталог для выбора, а не готовый сайт. Напишите номера анимаций и букву стиля.</div></footer>
+
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const play = {}, reset = {};
+
+  // 1 конверт
+  const env = $('#env');
+  env.querySelector('.seal').addEventListener('click', () => env.classList.add('open'));
+  reset.env = () => env.classList.remove('open');
+
+  // 2 шторки
+  const s2 = $('.s2');
+  play.cur = () => { s2.classList.remove('open'); void s2.offsetWidth; setTimeout(() => s2.classList.add('open'), 300); };
+
+  // 3 стереть
+  const s3 = $('.s3'), cv = s3.querySelector('canvas'), cx = cv.getContext('2d');
+  let scratched = 0;
+  const paint = () => {
+    const r = s3.getBoundingClientRect(), d = devicePixelRatio || 1;
+    cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    const g = cx.createLinearGradient(0, 0, r.width, r.height);
+    g.addColorStop(0, '#d8b46a'); g.addColorStop(.5, '#f3dfa2'); g.addColorStop(1, '#c49a4c');
+    cx.globalCompositeOperation = 'source-over'; cx.fillStyle = g; cx.fillRect(0, 0, r.width, r.height);
+    cx.fillStyle = '#7a5a22'; cx.font = '600 20px Manrope, Arial'; cx.textAlign = 'center';
+    cx.fillText('сотрите пальцем', r.width / 2, r.height / 2 + 7);
+    cv.style.opacity = 1; cv.style.pointerEvents = 'auto'; scratched = 0;
+  };
+  let down = false;
+  const scratch = e => {
+    if (!down) return;
+    const r = cv.getBoundingClientRect();
+    cx.globalCompositeOperation = 'destination-out';
+    cx.beginPath(); cx.arc(e.clientX - r.left, e.clientY - r.top, 26, 0, 7); cx.fill();
+    if (++scratched > 70) { cv.style.opacity = 0; cv.style.pointerEvents = 'none'; }
+  };
+  cv.addEventListener('pointerdown', e => { down = true; cv.setPointerCapture(e.pointerId); scratch(e); });
+  cv.addEventListener('pointermove', scratch);
+  cv.addEventListener('pointerup', () => { down = false; });
+  reset.scr = paint;
+  paint(); addEventListener('resize', () => { if (cv.style.opacity !== '0') paint(); });
+
+  // 4 переворот
+  const flip = $('#flip');
+  flip.addEventListener('click', () => flip.classList.toggle('on'));
+  play.flip = () => setTimeout(() => flip.classList.add('on'), 500);
+  reset.flip = () => flip.classList.toggle('on');
+
+  // 5 книга
+  const s5 = $('.s5');
+  play.book = () => { s5.classList.remove('open'); setTimeout(() => s5.classList.add('open'), 400); };
+
+  // 6 лепестки
+  const s6 = $('.s6');
+  play.pet = () => {
+    s6.querySelectorAll('.petal').forEach(p => p.remove());
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('i'); p.className = 'petal';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.animationDuration = (5 + Math.random() * 4) + 's';
+      p.style.animationDelay = (-Math.random() * 8) + 's';
+      p.style.scale = (0.6 + Math.random() * 0.7).toFixed(2);
+      s6.appendChild(p);
+    }
+  };
+
+  // 7 слова
+  const w = $('#words');
+  w.innerHTML = w.textContent.split(' ').map((x, i) => `<span><i style="transition-delay:${i * 0.09}s">${x}</i></span>`).join(' ');
+  const s7 = $('.s7');
+  play.words = () => { s7.classList.remove('on'); void s7.offsetWidth; setTimeout(() => s7.classList.add('on'), 200); };
+
+  // 11 полароиды
+  const s11 = $('.s11');
+  const pols = [[8, 24, -9, '#f3b9a8', 'мы'], [52, 14, 7, '#b9d3c1', 'море'], [18, 150, 5, '#d8c4ef', 'горы'], [56, 160, -6, '#f7dca0', 'кофе']];
+  s11.innerHTML = pols.map(p => `<div class="pol" data-r="${p[2]}" style="left:${p[0]}%;top:${p[1]}px"><div style="background:linear-gradient(160deg,${p[3]},#fff)"></div><span>${p[4]}</span></div>`).join('');
+  play.pol = () => {
+    s11.classList.remove('on');
+    s11.querySelectorAll('.pol').forEach(p => { p.style.transition = 'none'; p.style.transform = 'translateY(-260px) rotate(0)'; });
+    void s11.offsetWidth;
+    s11.classList.add('on');
+    s11.querySelectorAll('.pol').forEach((p, i) => { p.style.transition = ''; p.style.transitionDelay = (i * 0.25) + 's'; p.style.transform = `rotate(${p.dataset.r}deg)`; });
+  };
+
+  // 13 отсчёт
+  const target = new Date(2027, 8, 12, 16, 0).getTime();
+  const units = [['дни', 3], ['часы', 2], ['мин', 2], ['сек', 2]];
+  $('#clock').innerHTML = units.map(u => `<div class="unit"><div class="cells">${'<div class="dg">0</div>'.repeat(u[1])}</div><small>${u[0]}</small></div>`).join('');
+  const dgs = [...document.querySelectorAll('#clock .dg')];
+  const tick = () => {
+    let t = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    const v = [Math.floor(t / 86400), Math.floor(t % 86400 / 3600), Math.floor(t % 3600 / 60), t % 60];
+    const s = String(Math.min(v[0], 999)).padStart(3, '0') + [v[1], v[2], v[3]].map(n => String(n).padStart(2, '0')).join('');
+    [...s].forEach((ch, i) => {
+      const el = dgs[i];
+      if (el.textContent === ch) return;
+      if (still) { el.textContent = ch; return; }
+      el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+      setTimeout(() => { el.textContent = ch; }, 220);
+    });
+  };
+  tick(); setInterval(tick, 1000);
+
+  // 14 сердечки
+  const s14 = $('.s14');
+  const heart = (x, y) => {
+    for (let i = 0; i < 5; i++) {
+      const h = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      h.setAttribute('viewBox', '-14 -14 28 28'); h.setAttribute('class', 'ht');
+      h.innerHTML = '<path d="M0 -5 C -3 -12, -14 -10, -12 -1 C -11 5, -3 9, 0 13 C 3 9, 11 5, 12 -1 C 14 -10, 3 -12, 0 -5 Z" fill="' + ['#b4486b', '#e27fa2', '#f2a5bd'][i % 3] + '"/>';
+      h.style.left = (x - 11) + 'px'; h.style.top = (y - 11) + 'px';
+      h.style.setProperty('--dx', ((Math.random() - .5) * 120) + 'px');
+      h.style.setProperty('--r', ((Math.random() - .5) * 60) + 'deg');
+      h.style.animationDelay = (i * 0.06) + 's';
+      s14.appendChild(h); setTimeout(() => h.remove(), 1800);
+    }
+  };
+  s14.addEventListener('pointerdown', e => { const r = s14.getBoundingClientRect(); heart(e.clientX - r.left, e.clientY - r.top); });
+  play.hearts = () => { const r = s14.getBoundingClientRect(); [0, 400, 800].forEach((d, i) => setTimeout(() => heart(r.width * (0.3 + i * 0.2), r.height * 0.7), d)); };
+
+  // 15 конфетти
+  const s15 = $('.s15'), ccv = s15.querySelector('canvas'), ccx = ccv.getContext('2d');
+  let parts = [], raf = 0;
+  const burst = () => {
+    const r = s15.getBoundingClientRect(), d = devicePixelRatio || 1;
+    ccv.width = r.width * d; ccv.height = r.height * d; ccx.setTransform(d, 0, 0, d, 0, 0);
+    const cols = ['#b4486b', '#f2a5bd', '#7d9479', '#e8c26b', '#c9b3e6'];
+    parts = Array.from({ length: 140 }, () => ({ x: r.width / 2, y: r.height / 2, vx: (Math.random() - .5) * 11, vy: -Math.random() * 11 - 3, s: 5 + Math.random() * 6, a: Math.random() * 6, va: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * 5)] }));
+    s15.classList.add('on');
+    cancelAnimationFrame(raf);
+    const step = () => {
+      ccx.clearRect(0, 0, r.width, r.height);
+      parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .28; p.vx *= .99; p.a += p.va;
+        ccx.save(); ccx.translate(p.x, p.y); ccx.rotate(p.a); ccx.fillStyle = p.c; ccx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ccx.restore(); });
+      parts = parts.filter(p => p.y < r.height + 20);
+      if (parts.length) raf = requestAnimationFrame(step);
+    };
+    step();
+  };
+  $('#cbtn').addEventListener('click', burst);
+  reset.conf = () => { s15.classList.remove('on'); setTimeout(burst, 200); };
+
+  // 16 пластинка
+  const s16 = $('.s16');
+  $('#vbtn').addEventListener('click', e => { s16.classList.toggle('on'); e.target.textContent = s16.classList.contains('on') ? 'Пауза' : 'Включить'; });
+
+  // 17 машинка
+  const tw = $('#tw'); let twTimer = 0;
+  const msg = 'Дорогие гости!\nМы женимся и очень хотим, чтобы вы были рядом.\n12 сентября 2027';
+  play.type = () => {
+    clearInterval(twTimer); tw.textContent = ''; let i = 0;
+    twTimer = setInterval(() => { tw.textContent = msg.slice(0, ++i); if (i >= msg.length) clearInterval(twTimer); }, 55);
+  };
+
+  // 18 наклон
+  const s18 = $('.s18'), tilt = $('#tilt');
+  const tiltTo = e => {
+    const r = s18.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    tilt.classList.add('hold');
+    tilt.style.transform = `rotateX(${(-y * 26).toFixed(1)}deg) rotateY(${(x * 30).toFixed(1)}deg)`;
+    tilt.style.setProperty('--x', ((x + .5) * 100) + '%'); tilt.style.setProperty('--y', ((y + .5) * 100) + '%');
+  };
+  s18.addEventListener('pointermove', tiltTo);
+  s18.addEventListener('pointerdown', tiltTo);
+  s18.addEventListener('pointerleave', () => { tilt.classList.remove('hold'); tilt.style.transform = ''; });
+
+  // кнопки «повторить»
+  document.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.r; (reset[k] || play[k])();
+  }));
+
+  // запуск при появлении на экране
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    if (!x.isIntersecting) return;
+    const k = x.target.dataset.d; if (play[k]) play[k]();
+    io.unobserve(x.target);
+  }), { threshold: 0.45 });
+  document.querySelectorAll('.stage[data-d]').forEach(s => io.observe(s));
+
+  // анимации, привязанные к прокрутке страницы: 8, 9, 12
+  const s8 = $('.s8'), lys = [...s8.querySelectorAll('.ly')];
+  const ln = $('#ln'), lnLen = ln.getTotalLength(); ln.style.strokeDasharray = lnLen; const dots = [...document.querySelectorAll('.s9 .dot')];
+  const s9 = $('.s9'), ph = $('.s12 .ph'), s12 = $('.s12');
+  const prog = el => { const r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))); };
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const p8 = prog(s8) - .5;
+    lys.forEach(l => { l.style.transform = `translateY(${(p8 * l.dataset.k).toFixed(1)}px)`; });
+    const p9 = Math.min(1, Math.max(0, (prog(s9) - .15) / .55));
+    ln.style.strokeDashoffset = still ? 0 : lnLen * (1 - p9);
+    dots.forEach(d => d.classList.toggle('on', still || p9 >= +d.dataset.t));
+    const p12 = Math.min(1, Math.max(0, (prog(s12) - .2) / .5));
+    ph.style.clipPath = `circle(${(18 + p12 * 62).toFixed(1)}% at 50% 50%)`;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+}
+</script>
+</body>
+</html>
